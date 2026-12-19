@@ -2,11 +2,11 @@
 # Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
 
 [compute]
-# The machine your workflow runs on: small, medium, large or gpu_t4.
+# The starter's operations are plain arithmetic, so the smallest class suffices.
 class = "small"
 
 [workflow]
-summary = "A starter workflow: four operations and a page. Replace them with your own."
-tags = ["starter"]
+summary = "Baseline run of the repo-to-PERD pipeline, the PERD starter reworked and published from GitHub."
+tags = ["starter", "baseline", "pipeline-test"]
 category = "Utilities"
 license = "MIT"

@@ -1,51 +1,33 @@
-# PERD workflow starter
+# Workflow baseline
 
-A working [PERD](https://perd.app) workflow to start yours from: four operations,
-a page to use them in the browser, and the tests PERD's build would run.
+The baseline run of a repo-to-PERD pipeline. The pipeline takes a GitHub repository, copies it into the owner's account, reworks it into a [PERD](https://perd.app) workflow with a browser page, and publishes it to PERD with the `perd` Python library. This run starts from the [PERD workflow starter](https://github.com/P-E-R-D/workflow), the simplest input, to test the copy, rework and publish steps before the pipeline meets real repositories.
 
-**Guide:** [Publish your first workflow](https://perd.app/docs/getting-started/first-workflow/)
+## Operations
 
-## Use it
-
-1. Select **Use this template › Create a new repository**, and keep the new
-   repository **public**: PERD builds from public repositories.
-2. Clone it, then run the tests:
-
-   ```bash
-   python -m venv .venv && source .venv/bin/activate
-   pip install "perd-worker[page]" pytest
-   pytest
-   ```
-
-3. In the PERD console, open your project, then **Workflows › Publish new**,
-   and paste your repository's address.
-
-## Files
-
-| File | Purpose |
-| --- | --- |
-| `workflow.py` | The operations PERD exposes, one per decorated function. |
-| `page.py` | The browser page, written with perdlit. |
-| `perd.toml` | The compute class and the Store listing. |
-| `requirements.txt` | Your own Python dependencies. |
-| `setup.sh` | Optional system packages, installed at build time. |
-| `favicon.ico` | The icon on the desktop and in the Store. |
-| `CHANGELOG.md` | Shown on the workflow's Changelog tab. |
-| `tests/` | Calls the operations and checks the page. |
-
-## The four call modes
-
-| Decorator | Shape | In the starter |
+| Operation | Call mode | Result |
 | --- | --- | --- |
-| `@workflow.unary` | One request, one answer | `add` |
-| `@workflow.input_stream` | A stream in, one answer | `total` |
-| `@workflow.output_stream` | One request, a stream out | `count_up` |
-| `@workflow.bi_di` | Streams both ways | `running_mean` |
+| `add` | One request, one answer | The sum of two numbers |
+| `total` | A stream in, one answer | The scaled sum of a stream of numbers |
+| `count_up` | One request, a stream out | (index, value) pairs of an arithmetic sequence |
+| `running_mean` | Streams both ways | (count, mean) pairs after the arrival of the individual values |
 
-Arguments and results are scalars: `float`, `int`, `str`, `bool` or `bytes`.
-Streams carry tuples of them.
+The page runs `add` and `count_up` and charts the sequence.
+
+## Test locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install "perd-worker[page]" pytest
+pytest
+```
+
+## Publish
+
+```bash
+export PERD_API_KEY=pak_...
+python -m perd workflow publish --git https://github.com/Mechtanium/workflow-baseline --name "Workflow baseline"
+```
 
 ## Licence
 
-MIT. Replace this README with your workflow's own: PERD shows it on the
-workflow's Store page.
+MIT, as the starter.

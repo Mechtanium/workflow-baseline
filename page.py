@@ -1,4 +1,4 @@
-"""Your workflow's page, written with perdlit: inputs on the left, results on the right.
+"""The baseline workflow's page, written with perdlit, with inputs on the left and results on the right.
 
 Buttons run the operations in workflow.py as jobs on PERD; metrics and charts
 show their results as they arrive.
@@ -27,10 +27,11 @@ with pl.sidebar:
         key="count_up",
     )
 
-pl.title("My workflow")
+pl.title("Workflow baseline")
 pl.text(
-    "Replace this page with your own: perdlit draws inputs, buttons that run the "
-    "operations in workflow.py, and charts of their results."
+    "The baseline run of the repo-to-PERD pipeline. The repository came from the "
+    "PERD starter on GitHub, and the PERD Python library published it. The buttons "
+    "run the starter's operations as jobs on PERD."
 )
 pl.metric("a + b", sum_run, field=0)
 pl.line_chart(series, x=0, y=1, labels=["Index", "Value"])
